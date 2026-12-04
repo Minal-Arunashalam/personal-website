@@ -182,7 +182,7 @@
     /* ── Skills grid ── */
     .skills-grid {
       display: grid;
-      grid-template-columns: 100px 1fr;
+      grid-template-columns: 120px 1fr;
       row-gap: 14px;
       column-gap: 28px;
     }
@@ -267,8 +267,8 @@
       <img class="avatar" src="me1.jpg" alt="Minal Arunashalam">
       <h1>Minal Arunashalam</h1>
       <p class="tagline">
-        AI/ML Engineer at <a href="https://strategycorps.com" target="_blank" rel="noopener">StrategyCorps</a>, building production ML systems for banking.
-        MS candidate in Computer Science (Machine Learning) at George Mason University.
+        AI/ML Engineer at <a href="https://strategycorps.com" target="_blank" rel="noopener">StrategyCorps</a>, building production ML and generative AI systems for banking —
+        from architecture through deployment and monitoring. M.S. in Computer Science (Machine Learning), George Mason University.
       </p>
     </div>
 
@@ -280,44 +280,54 @@
 
       <div class="entry">
         <div class="entry-header">
-          <h3>Production ML for Banking — StrategyCorps</h3>
-          <span class="date">Feb 2025 – Present</span>
+          <h3>AI/ML Engineer — StrategyCorps</h3>
+          <span class="date">Feb 2026 – Present</span>
         </div>
         <p>
-          Building ML infrastructure that powers 300+ banks. Started with a merchant name extraction model in Databricks —
-          full MLOps setup with drift detection, LLM pseudo-labeling, human-in-the-loop review, and automatic
-          champion-challenger deployment at 99% classification accuracy across 1k+ merchants.
+          Led a transaction-enrichment AI product from sales proposal and architecture through production rollout —
+          a pilot bank now enriches 12M+ transactions with a single config setting. Merchant identification coverage
+          went from 42% to 91%, attributing $64M in client spend to named merchants via a dictionary-first pipeline
+          that calls Llama 3.3 70B only for unseen transaction text.
         </p>
         <p>
-          Designed an LLM pipeline that classifies uncategorized product and transaction codes from core banking data,
-          cutting FI onboarding time and eliminating 90% of manual workload. Currently building a conversational analytics
-          agent using LangGraph, Databricks MCP, and Qdrant/Azure for RAG — deployed via MLFlow with a Vercel AI SDK frontend.
+          Built approved-merchant matching, human review, and release-validation workflows that cut weekly LLM lookups
+          from 12,000 to 35 and manual review effort 25x. Implemented AI Gateway PII blocking, de-identification, and
+          masking so sensitive customer data never reaches prompts or shared training data.
+        </p>
+        <p>
+          Restored ML inference to production on the lowest-cost compute tier — pipeline cut from 28 tasks to 12,
+          spot job clusters, 130x model-size reduction via quantization with no measurable accuracy loss, plus drift
+          monitoring. Expanded an AI analytics agent's text-to-SQL coverage from 6% to 93% of data models with a
+          Claude-based pipeline that generated and live-validated 3,161 retrieval examples (96.7% pass rate). Also
+          delivered propensity scoring for four banking products, launching explainable rules first, then promoting to
+          XGBoost and LightGBM models.
         </p>
         <div class="tags">
           <span class="tag">Databricks</span>
-          <span class="tag">MLFlow</span>
-          <span class="tag">LangGraph</span>
-          <span class="tag">RAG</span>
+          <span class="tag">MLflow</span>
+          <span class="tag">Llama 3.3</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Text-to-SQL</span>
+          <span class="tag">AI Gateway</span>
           <span class="tag">XGBoost</span>
-          <span class="tag">SHAP</span>
+          <span class="tag">LightGBM</span>
         </div>
       </div>
 
       <div class="entry">
         <div class="entry-header">
-          <h3>Drone & UUV Simulation — US Naval Research Lab</h3>
-          <span class="date">Sep 2024 – May 2025</span>
+          <h3>ML Engineer Intern — StrategyCorps</h3>
+          <span class="date">Sep 2025 – Dec 2025</span>
         </div>
         <p>
-          Lead Software Engineer on a GMU partnership with the Naval Research Lab. Engineered 3D drone and
-          underwater vehicle dynamics in Pyquaticus, enabling multi-axis deep reinforcement learning training
-          for naval simulation. Built 200+ unit and integration tests for full dynamics coverage.
+          Built the production MLOps foundation for automated model training, deployment, monitoring, and
+          explainability using Databricks, MLflow, XGBoost, and SHAP.
         </p>
         <div class="tags">
-          <span class="tag">Pyquaticus</span>
-          <span class="tag">Deep RL</span>
-          <span class="tag">Python</span>
-          <span class="tag">Simulation</span>
+          <span class="tag">Databricks</span>
+          <span class="tag">MLflow</span>
+          <span class="tag">XGBoost</span>
+          <span class="tag">SHAP</span>
         </div>
       </div>
 
@@ -341,6 +351,24 @@
           <span class="tag">AWS Lambda</span>
           <span class="tag">GraphSAGE</span>
           <span class="tag">Redis</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <h3>Drone & UUV Simulation — US Naval Research Lab</h3>
+          <span class="date">Sep 2024 – May 2025</span>
+        </div>
+        <p>
+          Lead Software Engineer on a GMU partnership with the Naval Research Lab. Engineered 3D drone and
+          underwater vehicle dynamics in Pyquaticus, enabling multi-axis deep reinforcement learning training
+          for naval simulation. Built 200+ unit and integration tests for full dynamics coverage.
+        </p>
+        <div class="tags">
+          <span class="tag">Pyquaticus</span>
+          <span class="tag">Deep RL</span>
+          <span class="tag">Python</span>
+          <span class="tag">Simulation</span>
         </div>
       </div>
 
@@ -370,7 +398,7 @@
         </div>
         <p>
           Applied LoRA-based parameter-efficient fine-tuning on GPT-2 for financial sentiment classification —
-          92% accuracy with ~98% fewer trainable parameters.
+          92% accuracy while reducing trainable parameters by 75%.
         </p>
         <div class="tags">
           <span class="tag">LoRA</span>
@@ -440,21 +468,24 @@
     <section id="skills" aria-label="Skills">
       <h2>Skills</h2>
       <div class="skills-grid">
-        <span class="skill-label">Languages</span>
-        <span class="skill-value">Python, Java, C, JavaScript, TypeScript, SQL, HTML/CSS</span>
+        <span class="skill-label">ML</span>
+        <span class="skill-value">PyTorch, TensorFlow/TFLite, scikit-learn, XGBoost, LightGBM, feature engineering, SHAP, model evaluation, drift detection &amp; monitoring</span>
 
-        <span class="skill-label">Frameworks</span>
-        <span class="skill-value">PyTorch, TensorFlow, scikit-learn, NumPy, OpenCV, Flask, React, FastAPI, LangChain, LangGraph</span>
+        <span class="skill-label">GenAI</span>
+        <span class="skill-value">LLM pipelines, RAG, vector search, text-to-SQL, LangGraph, LangChain, LoRA fine-tuning, Claude, Llama, guardrails, human-in-the-loop</span>
 
-        <span class="skill-label">Tools</span>
-        <span class="skill-value">Git, Docker, Kubernetes, Terraform, Spark, MLFlow, MongoDB, PostgreSQL, AWS, GCP, Databricks</span>
+        <span class="skill-label">MLOps &amp; Data</span>
+        <span class="skill-value">Databricks, MLflow, Unity Catalog, AI Gateway, PySpark, pandas, SQL, SQLMesh, CI/CD, Docker, Kubernetes</span>
+
+        <span class="skill-label">Software</span>
+        <span class="skill-value">Python, FastAPI, TypeScript, React, Java, C, Streamlit, Azure, AWS, GCP</span>
       </div>
     </section>
 
   </main>
 
   <footer>
-    Minal Arunashalam &nbsp;·&nbsp; Aldie, VA &nbsp;·&nbsp;
+    Minal Arunashalam &nbsp;·&nbsp; Arlington, VA &nbsp;·&nbsp;
     <a href="mailto:minal.shalam@gmail.com">minal.shalam@gmail.com</a>
   </footer>
 
