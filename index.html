@@ -155,6 +155,32 @@
 
     .entry p:last-of-type { margin-bottom: 0; }
 
+    .entry ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entry li {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .entry li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.72em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--subtle);
+    }
+
     .entry .sub {
       font-size: 13px;
       color: #aaa;
@@ -283,25 +309,15 @@
           <h3>AI/ML Engineer — StrategyCorps</h3>
           <span class="date">Feb 2026 – Present</span>
         </div>
-        <p>
-          Led a transaction-enrichment AI product from sales proposal and architecture through production rollout —
-          a pilot bank now enriches 12M+ transactions with a single config setting. Merchant identification coverage
-          went from 42% to 91%, attributing $64M in client spend to named merchants via a dictionary-first pipeline
-          that calls Llama 3.3 70B only for unseen transaction text.
-        </p>
-        <p>
-          Built approved-merchant matching, human review, and release-validation workflows that cut weekly LLM lookups
-          from 12,000 to 35 and manual review effort 25x. Implemented AI Gateway PII blocking, de-identification, and
-          masking so sensitive customer data never reaches prompts or shared training data.
-        </p>
-        <p>
-          Restored ML inference to production on the lowest-cost compute tier — pipeline cut from 28 tasks to 12,
-          spot job clusters, 130x model-size reduction via quantization with no measurable accuracy loss, plus drift
-          monitoring. Expanded an AI analytics agent's text-to-SQL coverage from 6% to 93% of data models with a
-          Claude-based pipeline that generated and live-validated 3,161 retrieval examples (96.7% pass rate). Also
-          delivered propensity scoring for four banking products, launching explainable rules first, then promoting to
-          XGBoost and LightGBM models.
-        </p>
+        <ul>
+          <li>Led a transaction-enrichment AI product from sales proposal and architecture through production rollout, enabling a pilot bank to enrich 12M+ transactions with a single config setting.</li>
+          <li>Raised merchant identification coverage from 42% to 91%, attributing $64M in client spend to named merchants via a dictionary-first pipeline that calls Llama 3.3 70B only for unseen transaction text.</li>
+          <li>Cut weekly LLM lookups from 12,000 to 35 and manual review effort 25x with approved-merchant matching, human review, duplicate prevention, and release-validation workflows.</li>
+          <li>Protected customer data across client banks with AI Gateway PII blocking, de-identification, and masking that keep sensitive data out of prompts and shared training sets.</li>
+          <li>Restored ML inference to production on the lowest-cost compute tier: 28 pipeline tasks down to 12, spot job clusters, 130x smaller model via quantization with no measurable accuracy loss, and drift monitoring.</li>
+          <li>Expanded an AI analytics agent's text-to-SQL coverage from 6% to 93% of data models with a Claude-based pipeline that generated and live-validated 3,161 retrieval examples (96.7% pass rate).</li>
+          <li>Delivered propensity scoring for four banking products, launching explainable rules first, then promoting to XGBoost and LightGBM models.</li>
+        </ul>
         <div class="tags">
           <span class="tag">Databricks</span>
           <span class="tag">MLflow</span>
